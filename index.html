@@ -1,0 +1,160 @@
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+@media(max-width:768px){
+  .wrap{flex-direction:column;min-height:100vh;}
+  .photo-side{position:relative;width:100%;height:240px;top:auto;right:auto;}
+  .fade-overlay{display:none;}
+  .content{width:100%;padding:20px 16px 28px;}
+  .name-big{font-size:32px;}
+  .nav-icons{gap:8px;}
+  .ni-circle{width:42px;height:42px;}
+  .ni-label{font-size:9px;}
+  .badges{gap:5px;}
+  .lang-bar{margin-bottom:16px;}
+}
+@media(max-width:480px){
+  .photo-side{height:200px;}
+  .name-big{font-size:26px;}
+  .content{padding:16px 14px 24px;}
+}
+</style>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+.wrap{font-family:'DM Sans',sans-serif;background:#1a1a2e;min-height:600px;position:relative;overflow:hidden;display:flex;}
+.photo-side{position:absolute;right:0;top:0;width:46%;height:100%;overflow:hidden;}
+.photo-side img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;}
+.fade-overlay{position:absolute;right:0;top:0;width:46%;height:100%;background:linear-gradient(to right,#1a1a2e 0%,rgba(26,26,46,0.5) 40%,transparent 70%);pointer-events:none;z-index:2;}
+.content{position:relative;z-index:3;padding:40px 40px 36px 44px;width:58%;}
+.lang-bar{display:flex;gap:7px;margin-bottom:30px;}
+.lang-btn{padding:5px 16px;border-radius:20px;font-size:11px;font-weight:500;border:1px solid rgba(255,255,255,0.2);color:rgba(255,255,255,0.55);background:transparent;cursor:pointer;letter-spacing:0.05em;transition:all 0.2s;font-family:'DM Sans',sans-serif;}
+.lang-btn.active{background:#c8a96e;border-color:#c8a96e;color:#1a1a2e;}
+.lang-btn:hover:not(.active){border-color:#c8a96e;color:#c8a96e;}
+.eyebrow{font-size:10px;letter-spacing:0.2em;color:#c8a96e;text-transform:uppercase;font-weight:500;margin-bottom:10px;}
+.name-big{font-family:'Playfair Display',serif;font-size:48px;line-height:1.05;font-weight:700;color:#fff;margin-bottom:6px;}
+.name-big span{color:#c8a96e;}
+.job-title{font-size:13px;color:rgba(255,255,255,0.5);font-weight:300;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:22px;}
+.gold-line{width:38px;height:2px;background:#c8a96e;margin-bottom:18px;}
+.bio{font-size:13px;line-height:1.85;color:rgba(255,255,255,0.68);margin-bottom:20px;max-width:400px;}
+.badges{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:22px;}
+.badge{font-size:11px;padding:4px 12px;border-radius:20px;background:rgba(200,169,110,0.1);border:1px solid rgba(200,169,110,0.28);color:#c8a96e;letter-spacing:0.02em;}
+.contacts{display:flex;flex-direction:column;gap:9px;margin-bottom:22px;}
+.ci{display:flex;align-items:center;gap:9px;font-size:12px;color:rgba(255,255,255,0.62);}
+.ci-icon{width:26px;height:26px;border-radius:50%;background:rgba(200,169,110,0.12);border:1px solid rgba(200,169,110,0.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.ci-icon svg{width:12px;height:12px;}
+.linkedin-btn{display:inline-flex;align-items:center;gap:8px;padding:8px 18px;border-radius:24px;background:rgba(10,102,194,0.15);border:1px solid rgba(10,102,194,0.4);color:rgba(255,255,255,0.75);font-size:12px;font-weight:500;text-decoration:none;cursor:pointer;transition:all 0.2s;margin-bottom:26px;}
+.linkedin-btn:hover{background:rgba(10,102,194,0.3);border-color:#0a66c2;color:#fff;}
+.linkedin-btn svg{width:15px;height:15px;fill:#0a66c2;}
+.nav-icons{display:flex;gap:10px;flex-wrap:wrap;}
+.nav-icon{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;transition:all 0.22s;text-decoration:none;border:none;background:none;}
+.nav-icon:hover .ni-circle{background:rgba(200,169,110,0.22);border-color:#c8a96e;transform:translateY(-3px);}
+.nav-icon:hover .ni-label{color:#c8a96e;}
+.ni-circle{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;transition:all 0.22s;}
+.ni-circle svg{width:20px;height:20px;}
+.ni-label{font-size:10px;color:rgba(255,255,255,0.5);letter-spacing:0.05em;text-align:center;transition:color 0.22s;font-weight:500;}
+.ca1{position:absolute;bottom:0;left:0;width:100px;height:100px;border-left:2px solid rgba(200,169,110,0.18);border-bottom:2px solid rgba(200,169,110,0.18);pointer-events:none;z-index:4;}
+.ca2{position:absolute;top:0;right:0;width:70px;height:70px;border-right:1px solid rgba(200,169,110,0.12);border-top:1px solid rgba(200,169,110,0.12);pointer-events:none;z-index:4;}
+
+/* PAGE SYSTEM */
+.page{display:none;position:absolute;inset:0;background:#1a1a2e;z-index:10;overflow-y:auto;}
+.page.active{display:flex;flex-direction:column;}
+.page-header{display:flex;align-items:center;gap:14px;padding:28px 40px 20px;border-bottom:1px solid rgba(200,169,110,0.15);}
+.back-btn{width:36px;height:36px;border-radius:50%;border:1px solid rgba(200,169,110,0.35);background:rgba(200,169,110,0.08);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.2s;flex-shrink:0;}
+.back-btn:hover{background:rgba(200,169,110,0.2);border-color:#c8a96e;}
+.back-btn svg{width:16px;height:16px;}
+.page-title{font-family:'Playfair Display',serif;font-size:26px;color:#fff;font-weight:700;}
+.page-title span{color:#c8a96e;}
+.page-body{padding:32px 40px;flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;}
+.coming-soon{text-align:center;}
+.coming-icon{width:70px;height:70px;border-radius:50%;background:rgba(200,169,110,0.1);border:1px solid rgba(200,169,110,0.25);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;}
+.coming-icon svg{width:30px;height:30px;}
+.coming-soon h3{font-family:'Playfair Display',serif;font-size:22px;color:#fff;margin-bottom:8px;}
+.coming-soon p{font-size:13px;color:rgba(255,255,255,0.45);max-width:260px;line-height:1.7;}
+.gold-dot{width:6px;height:6px;border-radius:50%;background:#c8a96e;display:inline-block;margin:0 4px;}
+</style>
+
+<div id="app">
+
+<!-- HOME PAGE -->
+<div class="wrap" id="home">
+  <div class="photo-side">
+    <img src="https://pub-6e8f40d40c774f2385ec6bc4ab934b7b.r2.dev/Argentina/b/15.03.2026_22.47.07_REC.png" alt="Fadwa Ghounbaz"/>
+  </div>
+  <div class="fade-overlay"></div>
+  <div class="content">
+    <div class="lang-bar">
+      <button class="lang-btn active" onclick="setLang('de',this)">DE</button>
+      <button class="lang-btn" onclick="setLang('en',this)">EN</button>
+    </div>
+    <div class="eyebrow" id="eyebrow">Bewerberin</div>
+    <div class="name-big">FADWA <span>GHOUNBAZ</span></div>
+    <div class="job-title" id="job">Bauingenieurwesen · Duales Studium</div>
+    <div class="gold-line"></div>
+    <div class="bio" id="bio">Motivierte Bewerberin mit ausgeprägtem Interesse am Bauingenieurwesen. Ich strebe ein duales Studium an, um theoretisches Wissen mit praktischer Erfahrung zu verbinden.</div>
+    <div class="badges" id="badges">
+      <span class="badge">Bauingenieurwesen</span>
+      <span class="badge">Duales Studium</span>
+      <span class="badge">Marokko</span>
+    </div>
+    <div class="contacts">
+      <div class="ci">
+        <div class="ci-icon"><svg fill="none" stroke="#c8a96e" stroke-width="1.8" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><circle cx="12" cy="11" r="3"/></svg></div>
+        <span>RES Jawhara GH 20, Casablanca, Marokko</span>
+      </div>
+      <div class="ci">
+        <div class="ci-icon"><svg fill="none" stroke="#c8a96e" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg></div>
+        <span><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="e78186839086808f88928985869da7808a868e8bc984888a">[email&#160;protected]</a></span>
+      </div>
+      <div class="ci">
+        <div class="ci-icon"><svg fill="none" stroke="#c8a96e" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg></div>
+        <span>+212 602 429 142</span>
+      </div>
+    </div>
+    <div class="nav-icons">
+      <button class="nav-icon" onclick="window.location.href='lebenslauf.html'">
+        <div class="ni-circle"><svg fill="none" stroke="#c8a96e" stroke-width="1.6" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></div>
+        <span class="ni-label" id="lbl-cv">Lebenslauf</span>
+      </button>
+      <button class="nav-icon" onclick="window.location.href='zertifikate.html'">
+        <div class="ni-circle"><svg fill="none" stroke="#c8a96e" stroke-width="1.6" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg></div>
+        <span class="ni-label" id="lbl-cert">Zertifikate</span>
+      </button>
+      <button class="nav-icon" onclick="window.location.href='projekte.html'">
+        <div class="ni-circle"><svg fill="none" stroke="#c8a96e" stroke-width="1.6" viewBox="0 0 24 24"><path d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg></div>
+        <span class="ni-label" id="lbl-proj">Projekte</span>
+      </button>
+      <button class="nav-icon" onclick="window.location.href='fotos.html'">
+        <div class="ni-circle"><svg fill="none" stroke="#c8a96e" stroke-width="1.6" viewBox="0 0 24 24"><path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg></div>
+        <span class="ni-label" id="lbl-photos">Fotos</span>
+      </button>
+    </div>
+  </div>
+  <div class="ca1"></div>
+  <div class="ca2"></div>
+
+</div>
+
+<script>
+const T={
+  de:{eyebrow:'Bewerberin',job:'Bauingenieurwesen · Duales Studium',bio:'Motivierte Bewerberin mit ausgeprägtem Interesse am Bauingenieurwesen. Ich strebe ein duales Studium an, um theoretisches Wissen mit praktischer Erfahrung zu verbinden.',badges:['Bauingenieurwesen','Duales Studium','Marokko'],cv:'Lebenslauf',cert:'Zertifikate',proj:'Projekte',photos:'Fotos'},
+  en:{eyebrow:'Applicant',job:'Civil Engineering · Dual Study Program',bio:'Motivated applicant with a strong interest in civil engineering, seeking a dual study program to combine theoretical knowledge with hands-on practical experience.',badges:['Civil Engineering','Dual Study','Morocco'],cv:'Resume',cert:'Certificates',proj:'Projects',photos:'Photos'}
+};
+
+let currentLang='de';
+
+function setLang(lang,btn){
+  currentLang=lang;
+  const d=T[lang];
+  document.getElementById('eyebrow').textContent=d.eyebrow;
+  document.getElementById('job').textContent=d.job;
+  document.getElementById('bio').textContent=d.bio;
+  document.getElementById('badges').innerHTML=d.badges.map(x=>`<span class="badge">${x}</span>`).join('');
+  document.getElementById('lbl-cv').textContent=d.cv;
+  document.getElementById('lbl-cert').textContent=d.cert;
+  document.getElementById('lbl-proj').textContent=d.proj;
+  document.getElementById('lbl-photos').textContent=d.photos;
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+</script>
